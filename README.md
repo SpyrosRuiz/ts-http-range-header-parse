@@ -35,3 +35,10 @@ for a parser that never invents a total.
 A suffix range larger than the resource (`bytes=-5000` on a 1000-byte file)
 is not an error; it resolves to the whole resource (`0-999`). A zero-length
 suffix (`bytes=-0`) is malformed and `parseRange` returns `null`.
+
+## Design notes
+
+The window stores values eagerly rather than keeping running aggregates. Running
+sums drift with floating point over long streams, and recomputing from a small
+buffer is cheap enough that the drift is not worth the speed.
+
